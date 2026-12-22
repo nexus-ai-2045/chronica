@@ -1,5 +1,7 @@
 # Preflight
 
+> 2026-12-22 から、このリポジトリでは repo-preflight を使っていません。以下は当時の記録です。
+
 <!-- repo-preflight:review-record -->
 
 repo-preflight の検査記録。公開・共有・リリースの前に確認する項目です。

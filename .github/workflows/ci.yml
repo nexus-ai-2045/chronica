@@ -116,3 +116,13 @@ jobs:
             exit 1
           fi
           echo "OK: 個人パスなし"
+
+  # main の必須チェック名。このワークフローのジョブが全部成功した時だけ成功にする。
+  all-green:
+    if: always()
+    needs: [test, entrypoints, data-boundary]
+    runs-on: ubuntu-latest
+    steps:
+      - run: test "${{ needs.test.result }}" = success
+      - run: test "${{ needs.entrypoints.result }}" = success
+      - run: test "${{ needs.data-boundary.result }}" = success
